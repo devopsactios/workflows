@@ -1,0 +1,28 @@
+name: nodejs-feature-branch-workflow
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: 'oroject name'
+        required: true
+        type: string
+      components:
+        description: 'component name'
+        required: true
+        type: string
+      environment:
+        description: 'Env name'
+        required: true
+        type: string
+
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+       - name: checkout code
+         uses: actions/checkout@v6
+
+       - name: list the files
+         run: ls -la
+      

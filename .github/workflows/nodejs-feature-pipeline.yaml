@@ -83,7 +83,7 @@ jobs:
        - name: Run Trivy vulnerability scanner
          uses: aquasecurity/trivy-action@v0.36.0
          with:
-          image-ref: ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${APP_VERSION}
+          image-ref: ${env.acc_id}.dkr.ecr.us-east-1.amazonaws.com/${env.project}/${env.component}:${env.APP_VERSION}
           format: 'table'
           exit-code: '1'
           vuln-type: os

@@ -6,7 +6,7 @@ on:
         description: 'oroject name'
         required: true
         type: string
-      components:
+      component:
         description: 'component name'
         required: true
         type: string
@@ -16,7 +16,7 @@ on:
         type: string
 env:
   project: ${{ inputs.project }}
-  component: ${{ inputs.components }}
+  component: ${{ inputs.component }}
   region: us-east-1
   acc_id: 117873461274
 

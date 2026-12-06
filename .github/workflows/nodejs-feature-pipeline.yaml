@@ -35,10 +35,8 @@ jobs:
        - name: install dependencies
          run: npm install
        
-       - name: unit tests
-         id: unit_test
-         run: npm test
-
+       - name: Run Unit Tests
+         run: npx jest --runInBand --detectOpenHandles --verbose
 
        
       

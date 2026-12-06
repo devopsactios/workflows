@@ -15,8 +15,10 @@ on:
         required: true
         type: string
 env:
-    region: us-east-1
-   acc_id: 117873461274
+  ROJECT: ${{ inputs.project }}
+  COMPONENT: ${{ inputs.components }}
+  region: us-east-1
+  acc_id: 117873461274
 
 
 

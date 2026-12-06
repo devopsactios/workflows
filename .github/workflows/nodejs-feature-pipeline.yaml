@@ -76,6 +76,9 @@ jobs:
                   --repository-name ${project}/${component} \
                   --region ${region}
             fi
+       - name: build image
+         run: |  
+            docker build -t  ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${APP_VERSION} 
 
          
        

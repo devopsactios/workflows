@@ -16,7 +16,7 @@ on:
         type: string
 env:
   project: ${{ inputs.project }}
-  components: ${{ inputs.components }}
+  component: ${{ inputs.components }}
   region: us-east-1
   acc_id: 117873461274
 

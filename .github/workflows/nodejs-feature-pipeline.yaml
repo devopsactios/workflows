@@ -81,7 +81,7 @@ jobs:
             docker build -t  ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${APP_VERSION} .
       
        - name: Run Trivy vulnerability scanner
-         uses: aquasecurity/trivy-action@0.36.0
+         uses: aquasecurity/trivy-action@v0.36.0
          with:
           image-ref: ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${APP_VERSION}
           format: 'table'

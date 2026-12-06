@@ -15,8 +15,8 @@ on:
         required: true
         type: string
 env:
-  ROJECT: ${{ inputs.project }}
-  COMPONENT: ${{ inputs.components }}
+  project: ${{ inputs.project }}
+  components: ${{ inputs.components }}
   region: us-east-1
   acc_id: 117873461274
 

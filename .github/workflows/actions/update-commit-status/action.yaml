@@ -1,5 +1,5 @@
 name: Update GitHub Commit Status
-description: Posts a commit status check to GitHub — mirrors utils.updateCommitStatus() from Jenkins shared library
+description: Posts a commit status check to GitHub 
 inputs:
   token:
     description: GitHub token

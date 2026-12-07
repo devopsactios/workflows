@@ -65,11 +65,11 @@ jobs:
           output-file: 'security-report.csv'
           fail-on-alerts: 'true'  # Fail workflow if alerts found\
           
-       - name: Update status — unit-test
+       - name: Update status — library-scan
          uses: devopsactios/workflows/.github/actions/update-commit-status@main
          with:
            token: ${{ secrets.GITHUB_TOKEN }}
-           context: unit-tests
+           context: library-scan
            state: ${{ steps.library_scan.outcome }}
            description: Unit tests ${{ steps.library_scan.outcome }}
 

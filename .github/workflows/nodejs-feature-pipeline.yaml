@@ -46,7 +46,7 @@ jobs:
          run: npm test
 
        - name: Update status — unit-test
-         uses: devopsactios/.github/workflows/actions/update-commit-status@main
+         uses: devopsactios/.github/workflows/actions/update-commit-status/action.yaml@main
          with:
            token: ${{ secrets.GITHUB_TOKEN }}
            context: unit-tests

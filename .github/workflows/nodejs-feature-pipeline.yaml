@@ -56,6 +56,7 @@ jobs:
            
 
        - name: Check Dependabot Alerts
+         id: library_scan
          uses: Posture-Cybersecurity/dependabot-security-checker@v1.1.5
          with:
           github-token: ${{ secrets.DEPENDABOT_TOKEN }}
@@ -63,6 +64,16 @@ jobs:
           severities: 'critical,high'  # Only check critical and high
           output-file: 'security-report.csv'
           fail-on-alerts: 'true'  # Fail workflow if alerts found\
+          
+       - name: Update status — unit-test
+         uses: devopsactios/workflows/.github/actions/update-commit-status@main
+         with:
+           token: ${{ secrets.GITHUB_TOKEN }}
+           context: unit-tests
+           state: ${{ steps.library_scan.outcome }}
+           description: Unit tests ${{ steps.library_scan.outcome }}
+
+        
         
       #  - name: Trivy Library Vulnerability Scan
       #    id: library_scan

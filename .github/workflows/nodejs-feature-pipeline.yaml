@@ -24,6 +24,10 @@ env:
 
 jobs:
   trigger:
+    permissions:
+      id-token: write
+      contents: read
+      statuses: write
     runs-on: ubuntu-latest
     steps:
        - name: checkout code

@@ -3,7 +3,7 @@ on:
   workflow_call:
     inputs:
       project:
-        description: 'poroject name'
+        description: 'project name'
         required: true
         type: string
       component:

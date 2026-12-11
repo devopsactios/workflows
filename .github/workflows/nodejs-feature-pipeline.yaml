@@ -161,24 +161,31 @@ jobs:
              role-to-assume: arn:aws:iam::117873461274:role/github-actions-eks-deploy-role
              aws-region: us-east-1
 
-       - name: Verify AWS authentication
-         run: |
-          aws sts get-caller-identity
+      #  - name: Verify AWS authentication
+      #    run: |
+      #     aws sts get-caller-identity
 
-       - name: Update kubeconfig
-         run: |
-          aws eks update-kubeconfig \
-            --name expense-eks \
-            --region us-east-1
+      #  - name: Update kubeconfig
+      #    run: |
+      #     aws eks update-kubeconfig \
+      #       --name expense-eks \
+      #       --region us-east-1
 
-            # Previous Helm-direct deploy (kept for reference):
+      #       # Previous Helm-direct deploy (kept for reference):
             
        - name: Deploy to DEV
     #   if: inputs.deploy_to == 'dev
          run: |
           aws eks update-kubeconfig --region ${{ env.region }} --name ${{ env.CLUSTER }}
           cd helm
-          helm upgrade --install ${{ inputs.component }} . -f values.yaml -n ${{ inputs.project }} --atomic --wait --timeout=5m 
+          helm upgrade --install ${{ inputs.component }}  . \
+          -f values.yaml \
+          -n roboshop \
+          --rollback-on-failure \
+          --wait \
+          --timeout=5m \
+          --set deployment.imageName=${{ env.acc_id }}.dkr.ecr.${{ env.region }}.amazonaws.com/${{ env.project }}/${{ env.component }} \
+          --set deployment.imageVersion=${{ env.APP_VERSION }}
       
 
   

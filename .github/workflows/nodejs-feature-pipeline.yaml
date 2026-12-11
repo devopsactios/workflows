@@ -178,7 +178,8 @@ jobs:
          run: |
           aws eks update-kubeconfig --region ${{ env.region }} --name ${{ env.CLUSTER }}
           cd helm
-          helm upgrade --install ${{ inputs.component }} -f values.yaml -n ${{ inputs.project }} --atomic --wait --timeout=5m 
+          helm upgrade --install ${{ inputs.component }} . -f values.yaml -n ${{ inputs.project }} --atomic --wait --timeout=5m 
+      
 
   
        

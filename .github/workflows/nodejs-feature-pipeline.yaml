@@ -172,9 +172,11 @@ jobs:
 
        - name: Test EKS connection
          run: |
-          kubectl get nodes
-          kubectl get pods -A
-
+            kubectl get pods -A
+            kubectl get deployments -A
+            kubectl get services -A
+            kubectl get namespaces
+            kubectl get configmaps -n default
        
 
       

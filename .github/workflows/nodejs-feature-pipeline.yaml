@@ -18,6 +18,7 @@ env:
   project: ${{ inputs.project }}
   component: ${{ inputs.component }}
   region: us-east-1
+  CLUSTER: expense-eks
   acc_id: 117873461274
 
 
@@ -170,13 +171,16 @@ jobs:
             --name expense-eks \
             --region us-east-1
 
-       - name: Test EKS connection
+            # Previous Helm-direct deploy (kept for reference):
+            
+       - name: Deploy to DEV
+    #   if: inputs.deploy_to == 'dev
          run: |
-            kubectl get pods -A
-            kubectl get deployments -A
-            kubectl get services -A
-            kubectl get namespaces
-            kubectl get configmaps -n default
+          aws eks update-kubeconfig --region ${{ env.REGION }} --name ${{ env.CLUSTER }}
+          cd helm
+          helm upgrade --install ${{ inputs.component }} -f values-dev.yaml -n ${{ inputs.project }} --atomic --wait --timeout=5m 
+
+  
        
 
       

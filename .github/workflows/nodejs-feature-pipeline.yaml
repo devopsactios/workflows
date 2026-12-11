@@ -176,7 +176,7 @@ jobs:
        - name: Deploy to DEV
     #   if: inputs.deploy_to == 'dev
          run: |
-          aws eks update-kubeconfig --region ${{ env.REGION }} --name ${{ env.CLUSTER }}
+          aws eks update-kubeconfig --region ${{ env.region }} --name ${{ env.CLUSTER }}
           cd helm
           helm upgrade --install ${{ inputs.component }} -f values.yaml -n ${{ inputs.project }} --atomic --wait --timeout=5m 
 
